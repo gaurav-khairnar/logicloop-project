@@ -1,0 +1,349 @@
+/* ===== Container & Page Layout ===== */
+.list-container {
+  padding: 50px 30px;
+  background-color: #05070a;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.problem-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.problem-table th, .problem-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+/* Difficulty Colors */
+.diff-badge.easy { color: #00b8a3; font-weight: bold; }
+.diff-badge.medium { color: #ffc01e; font-weight: bold; }
+.diff-badge.hard { color: #ff375f; font-weight: bold; }
+
+.solve-link {
+  background-color: #2c2c2c;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.solve-link:hover {
+  background-color: #444;
+}
+
+.difficulty.easy { color: #00b8a3; }
+.difficulty.medium { color: #ffc01e; }
+.difficulty.hard { color: #ff375f; }
+
+.problem-card {
+  border: 1px solid #333;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background-color: #1a1a1a; /* LeetCode dark theme style */
+  color: white;
+}
+
+.solve-btn {
+  display: inline-block;
+  margin-top: 10px;
+  color: #007bff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ===== Page Title ===== */
+.list-title {
+  color: #00e5ff;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.7);
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ===== Problems List ===== */
+.problem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* space between problems */
+}
+
+/* ===== Individual Problem Card ===== */
+.problem-card {
+  background: rgba(17, 25, 40, 0.85);
+  border-radius: 15px; /* same for all cards */
+  border: 1px solid #1e293b;
+  padding: 25px 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.problem-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.5);
+}
+
+/* ===== Problem Title ===== */
+.problem-card h3 {
+  color: #00e5ff;
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  text-align: center; /* center title */
+  font-weight: bold;
+}
+
+/* ===== Problem Description ===== */
+.problem-card p {
+  color: #cbd5e1;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+/* ===== Difficulty Badge ===== */
+.problem-card span {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.p-diff.easy { background-color: #22c55e; color: #05070a; }
+.p-diff.medium { background-color: #eab308; color: #05070a; }
+.p-diff.hard { background-color: #ef4444; color: #ffffff; }
+
+/* ===== Solve Button ===== */
+.problem-card a {
+  display: inline-block;
+  text-decoration: none;
+  background: #00e5ff;
+  color: #05070a;
+  padding: 8px 18px;
+  border-radius: 12px;
+  font-weight: bold;
+  margin-top: 10px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.problem-card a:hover {
+  background: #00bcd4;
+  transform: translateY(-2px);
+}
+
+/* ===== Scrollbar Styling ===== */
+.list-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.list-container::-webkit-scrollbar-thumb {
+  background-color: #00e5ff;
+  border-radius: 10px;
+}
+
+.problem-container {
+  display: flex;
+  height: 100vh;
+  background-color: #f0f2f5;
+  color: #333; /* टेक्स्ट काळा दिसेल */
+}
+
+.problem-info {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+  background: #ffffff;
+  border-right: 1px solid #ddd;
+}
+
+.title-text {
+  color: #1a202c;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.description-text {
+  white-space: pre-line; /* Atlas मधील एन्टर्स दिसण्यासाठी */
+  line-height: 1.6;
+  font-size: 16px;
+  color: #4a5568;
+  margin-top: 10px;
+}
+
+.example-item {
+  background: #f7fafc;
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.editor-side {
+  flex: 1.2;
+  background: #1e1e1e;
+}
+
+/* ===== Problem List V2 (Scoped) ===== */
+.pl-shell {
+  padding: 36px 28px;
+  min-height: 100vh;
+  background-color: #05070a;
+}
+
+.pl-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.main-heading {
+  margin: 0;
+}
+
+.pl-stats {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 0.95rem;
+}
+
+.pl-controls {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 10px 16px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.pl-search-label {
+  color: #94a3b8;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
+.pl-search-input,
+.pl-topic-select {
+  background: #10141c;
+  border: 1px solid #273244;
+  color: #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+  outline: none;
+}
+
+.pl-search-input:focus-visible,
+.pl-topic-select:focus-visible {
+  border-color: #00b8a3;
+  box-shadow: 0 0 0 2px rgba(0, 184, 163, 0.2);
+}
+
+.pl-pill-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pl-pill {
+  background: #121825;
+  border: 1px solid #2e3a4f;
+  color: #cbd5e1;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.pl-pill.active {
+  border-color: #00b8a3;
+  color: #00e5ff;
+}
+
+.pl-pill:focus-visible {
+  outline: 2px solid #00b8a3;
+  outline-offset: 1px;
+}
+
+.pl-row {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.pl-row:hover td {
+  background: rgba(0, 184, 163, 0.08);
+}
+
+.pl-row:focus-visible td,
+.pl-row.is-focused td {
+  background: rgba(0, 229, 255, 0.1);
+}
+
+.pl-row:focus-visible {
+  outline: 2px solid #00b8a3;
+  outline-offset: -2px;
+}
+
+.pl-progress-badge {
+  display: inline-block;
+  min-width: 92px;
+  text-align: center;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  padding: 4px 8px;
+  border: 1px solid #2f3c50;
+  color: #cbd5e1;
+}
+
+.pl-progress-badge.unattempted {
+  color: #9ca3af;
+}
+
+.pl-progress-badge.attempted {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.pl-progress-badge.solved {
+  color: #22c55e;
+  border-color: rgba(34, 197, 94, 0.45);
+}
+
+.pl-acceptance {
+  color: #93c5fd;
+}
+
+.pl-empty {
+  text-align: center;
+  color: #94a3b8;
+  padding: 18px;
+}
+
+.solve-link {
+  border: 1px solid #404040;
+  cursor: pointer;
+}
+
+.solve-link:focus-visible {
+  outline: 2px solid #00b8a3;
+  outline-offset: 1px;
+}
+
+@media (max-width: 900px) {
+  .pl-shell {
+    padding: 24px 16px;
+  }
+
+  .pl-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .pl-progress-badge {
+    min-width: auto;
+  }
+}

@@ -1,0 +1,315 @@
+:root {
+  --bg-dark: #070b15;
+  --neon-blue: #00E5FF;
+  --neon-purple: #6C63FF;
+  --text-main: #ffffff;
+  --text-gray: #94a3b8;
+  --card-bg: rgba(17, 25, 40, 0.75);
+}
+
+body{
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.hero-section {
+  display: flex;  
+  justify-content: space-between;
+  align-items: center;
+  padding: 100px 0;
+  gap: 50px
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.hero-title {
+  font-size: 4.2rem;
+  font-weight: 800;
+  color: var(--neon-blue);
+  
+  /* Typing logic */
+  display: inline-block;
+  overflow: hidden;         
+  white-space: nowrap;     
+  
+  
+  /* Animation:  in 3sec */
+  animation: 
+    typing 3s steps(18, end) forwards, 
+    blink 0.8s infinite;
+  
+  width: 0; 
+}
+
+/* Ek-ek letter baher yenyasathi width 0 te 100% kara */
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+
+.hero-subtitle {
+  font-size: 1.4rem;
+  color: var(--text-gray);
+  margin-bottom: 40px;
+}
+
+.start-coding-btn {
+  background: var(--neon-blue);
+  color: #000;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgb(0, 229, 255, 0.5);
+  transition: 0.3s;
+}
+
+.start-coding-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px rgba(0, 229, 255, 0.8);
+}
+
+/* 3. Editor Image Styling (Right Side) */
+.editor-display {
+  flex: 1;
+  position: relative;
+}
+
+.editor-display img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(108, 99, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.feature-section {
+  padding: 80px 0;
+}
+
+.secton-title{
+  font-size: 1.8rem;
+  color: var(--neon-blue);
+  margin-bottom: 50px;
+  letter-spacing: 2px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.feature-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(0, 229, 255, 0.3); /* Cyan border */
+  border-radius: 20px;
+  padding: 40px 20px;
+  text-align: center;
+  transition: 0.3s;
+  backdrop-filter: blur(10px); /* Frosted glass effect */
+}
+
+/* Image madhe purple border aahe tya cards sathi */
+.feature-card:nth-child(2) {
+  border-color: var(--neon-purple);
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.2);
+}
+
+.feature-card h3 {
+  margin: 20px 0 10px;
+  font-size: 1.5rem;
+}
+
+.feature-card p {
+  color: var(--text-gray);
+  font-size: 1rem;
+}
+
+/* 5. Responsive (Mobile) */
+@media (max-width: 968px) {
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 50px 0;
+  }
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-title {
+    font-size: 3rem;
+  }
+}
+
+/* Auth Pages Styling */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 20px;
+}
+
+.auth-card {
+  background: var(--card-bg);
+  padding: 50px 40px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.auth-title {
+  font-size: 2rem;
+  color: var(--neon-blue);
+  margin-bottom: 10px;
+}
+
+.auth-subtitle {
+  color: var(--text-gray);
+  margin-bottom: 30px;
+}
+.auth-form {
+  text-align: left;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  background: rgba(10, 25, 47, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: white;
+  outline: none;
+  transition: 0.3s;
+}
+.input-group input:focus {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+}
+.auth-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--neon-blue);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.auth-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+}
+
+.signup-btn {
+  background: var(--neon-purple);
+  color: white;
+}
+
+.auth-footer {
+  margin-top: 25px;
+  color: var(--text-gray);
+  font-size: 0.9rem;
+}
+
+.auth-footer a {
+  color: var(--neon-blue);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Home Dashboard (Authenticated) */
+.home-dashboard {
+  padding-top: 40px;
+  padding-bottom: 60px;
+}
+
+.dashboard-hero {
+  background: var(--card-bg);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-radius: 18px;
+  padding: 36px 28px;
+  margin-bottom: 28px;
+}
+
+.dashboard-title {
+  margin: 0 0 10px;
+  color: var(--neon-blue);
+  font-size: 2.2rem;
+}
+
+.dashboard-subtitle {
+  margin: 0 0 24px;
+  color: var(--text-gray);
+  font-size: 1.05rem;
+}
+
+.dashboard-cta {
+  min-width: 220px;
+}
+
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.dashboard-stat-card {
+  text-align: left;
+  padding: 28px 20px;
+}
+
+.dashboard-stat-value {
+  margin: 8px 0 0;
+  color: var(--text-main);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+@media (max-width: 968px) {
+  .dashboard-title {
+    font-size: 1.8rem;
+  }
+
+  .dashboard-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

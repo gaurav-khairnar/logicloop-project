@@ -1,0 +1,232 @@
+.nav,
+.navbar {
+    background-color: #0d1117;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #30363d;
+    position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo-img {
+  width: 50px !important;
+  height: 50px !important;
+  display: inline-block !important;
+  
+}
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+.nav-logo span { color: #58a6ff; }
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.nav-menu a {
+  color: #c9d1d9;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-menu a:hover { color: #58a6ff; }
+
+/* .login-btn { 
+    color: white;
+     text-decoration: none; 
+     margin-right: 15px;
+     } */
+
+     .nav-auth, .nav-buttons {
+  display: flex !important;   
+  flex-direction: row;      
+  align-items: center;        
+  gap: 15px;                  
+}
+
+
+.nav-auth {
+  justify-content: flex-end;  
+}
+
+.signup-btn {
+  background: #238636;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.login-btn, .logout-btn {
+  background: #58a6ff;
+  color: black;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  text-decoration: none;
+  
+
+  display: inline-flex; 
+  white-space: nowrap; 
+}
+
+.login-btn:hover { background: #b20710; }
+
+.profile-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.streak-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.profile-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #161b22;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  border-radius: 999px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.profile-trigger:focus-visible,
+.profile-menu-item:focus-visible {
+  outline: 2px solid #58a6ff;
+  outline-offset: 2px;
+}
+
+.avatar-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #58a6ff;
+  color: #0d1117;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.profile-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 180px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+  display: grid;
+  gap: 4px;
+  z-index: 1002;
+}
+
+.profile-menu-item {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: #c9d1d9;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.profile-menu-item:hover {
+  background: #161b22;
+}
+
+.logout-item {
+  color: #f87171;
+}
+
+.footer{
+    background-color: #0d1117;
+   color: #8b949e;
+  padding: 40px 0 20px 0;
+  border-top: 1px solid #30363d;
+  margin-top: 50px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+}
+
+.footer-links a {
+  color: #8b949e;
+  text-decoration: none;
+  margin: 0 15px;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 14px;
+  border-top: 1px solid #21262d;
+  padding-top: 20px;
+}
+
+/* -- GitHub Connect (Navbar) -- */
+.github-connect {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.github-connect--connected { color: #3fb950; }
+.github-connect__icon { display: inline-flex; align-items: center; }
+.github-connect__username { font-size: 0.8rem; font-weight: 600; color: #3fb950; }
+.github-connect__btn {
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.github-connect__btn--connect { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; }
+.github-connect__btn--connect:hover { background: #30363d; color: #fff; }
+.github-connect__btn--disconnect { background: transparent; color: #8b949e; font-size: 0.72rem; padding: 3px 6px; }
+.github-connect__btn--disconnect:hover { color: #f87171; }
+.github-connect__error { font-size: 0.75rem; color: #f87171; }
