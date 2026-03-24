@@ -84,7 +84,7 @@ const sanitizeError = (message) =>
 
 const ProblemPage = () => {
   const { id } = useParams();
-  const { profile, token } = useAuth();
+  const { profile, token, updateStreak } = useAuth();
   const [problemState, setProblemState] = useState({
     status: "loading",
     problem: null
@@ -100,7 +100,6 @@ const ProblemPage = () => {
   const [isStarred, setIsStarred] = useState(false);
 
   const [isExecutionVisible, setIsExecutionVisible] = useState(false);
-  const [isExecutionCollapsed, setIsExecutionCollapsed] = useState(false);
   const [activeExecutionTab, setActiveExecutionTab] = useState("testcase");
   const [testInput, setTestInput] = useState("5\n1 1 2 2 3");
   const [verdictView, setVerdictView] = useState(PENDING_VERDICT);
@@ -249,7 +248,6 @@ const ProblemPage = () => {
     requestSequenceRef.current = requestId;
 
     setIsExecutionVisible(true);
-    setIsExecutionCollapsed(false);
     setActiveExecutionTab("test-result");
     setSolverStatus(action === "RUN" ? SOLVER_STATE.RUNNING : SOLVER_STATE.SUBMITTING);
     setSaveLabel("Saving...");
@@ -336,6 +334,20 @@ const ProblemPage = () => {
           writeProgressMap(profile, progress);
           clearSolverDraftForProblem(profile, problem._id);
           setGithubPush({ state: "idle", message: "", url: null });
+
+          // 🔥 Real-time Streak Update
+          if (token) {
+            fetch("http://localhost:5000/api/user/profile", {
+              headers: { Authorization: `Bearer ${token}` }
+            })
+              .then(res => res.json())
+              .then(data => {
+                if (data && data.streak) {
+                  updateStreak(data.streak.current, true);
+                }
+              })
+              .catch(err => console.error("Could not sync profile streak data after submission:", err));
+          }
         } catch {
           // Ignore local progress persistence errors.
         }
@@ -547,10 +559,8 @@ ${example.explanation ? `Explanation: ${example.explanation}` : ""}`}
 
           <ExecutionPanel
             visible={isExecutionVisible}
-            collapsed={isExecutionCollapsed}
             activeTab={activeExecutionTab}
             onTabChange={setActiveExecutionTab}
-            onToggleCollapse={() => setIsExecutionCollapsed((prev) => !prev)}
             testInput={testInput}
             onTestInputChange={setTestInput}
             verdictView={verdictView}

@@ -1,7 +1,5 @@
 import React from "react";
 import {
-  ChevronDown,
-  ChevronUp,
   CheckCircle2,
   XCircle,
   AlertTriangle,
@@ -133,10 +131,8 @@ function PerformanceSection({ performance }) {
 // ─── Main component ────────────────────────────────────────────────────────────
 const ExecutionPanel = ({
   visible,
-  collapsed,
   activeTab,
   onTabChange,
-  onToggleCollapse,
   testInput,
   onTestInputChange,
   verdictView,
@@ -166,20 +162,9 @@ const ExecutionPanel = ({
             </button>
           ))}
         </div>
-
-        <button
-          type="button"
-          className="execution-collapse-btn"
-          onClick={onToggleCollapse}
-          aria-expanded={!collapsed}
-        >
-          {collapsed ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-          {collapsed ? "Expand" : "Collapse"}
-        </button>
       </header>
 
-      {!collapsed && (
-        <div className="execution-body">
+      <div className="execution-body">
 
           {/* ── Testcase tab ─────────────────────────────────────────────── */}
           {activeTab === "testcase" && (
@@ -288,8 +273,7 @@ const ExecutionPanel = ({
             </div>
           )}
 
-        </div>
-      )}
+      </div>
     </section>
   );
 };

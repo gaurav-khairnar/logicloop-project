@@ -1,0 +1,121 @@
+.activity-wrapper {
+  padding: 40px 20px;
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: var(--bg-primary, #0a0a0a);
+  color: var(--text-primary, #ffffff);
+}
+
+.activity-container {
+  max-width: 800px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.activity-container h2 {
+  font-size: 24px;
+  margin-bottom: 0px;
+  font-weight: 600;
+}
+
+/* Heatmap */
+.heatmap-container {
+  background: var(--bg-card, #141414);
+  border: 1px solid var(--border-color, #2a2a2a);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.heatmap-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.heatmap-cell {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background-color: #2e2e2e;
+  transition: all 0.2s;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.2);
+  cursor: crosshair;
+}
+
+.heatmap-cell.level-0 { background-color: #1f1f22; }
+.heatmap-cell.level-1 { background-color: #0e4429; }
+.heatmap-cell.level-2 { background-color: #006d32; }
+.heatmap-cell.level-3 { background-color: #26a641; }
+.heatmap-cell.level-4 { background-color: #39d353; }
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary, #a1a1aa);
+  justify-content: flex-end;
+}
+
+/* Table */
+.submissions-table-wrapper {
+  background: var(--bg-card, #141414);
+  border: 1px solid var(--border-color, #2a2a2a);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.submissions-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.submissions-table th {
+  background: rgba(255,255,255,0.05);
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color, #2a2a2a);
+}
+
+.submissions-table td {
+  padding: 14px 20px;
+  font-size: 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.submissions-table tr:last-child td {
+  border-bottom: none;
+}
+
+.verdict-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.verdict-badge.ac {
+  background: rgba(38, 166, 65, 0.2);
+  color: #39d353;
+}
+
+.verdict-badge.fail {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px;
+  color: #a1a1aa;
+}

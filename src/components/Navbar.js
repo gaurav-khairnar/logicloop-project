@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CircleUserRound, Flame, ChevronDown } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import './NavbarFooter.css';
@@ -8,7 +8,8 @@ import GitHubConnect from "./GitHubConnect";
 
 const Navbar = () => {
   const navigate = useNavigate();
-  const { isAuthenticated, logout, profile, streak } = useAuth();
+  const { isAuthenticated, logout, profile, streak, streakSolvedToday, token } = useAuth();
+  const [streakChipLoading, setStreakChipLoading] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef(null);
 
@@ -54,6 +55,26 @@ const Navbar = () => {
     navigate(path);
   };
 
+  // Fetch today's streak question and navigate to it
+  const handleStreakChipClick = useCallback(async () => {
+    if (streakChipLoading || !token) return;
+    setStreakChipLoading(true);
+    try {
+      const res = await fetch('http://localhost:5000/api/streak/today', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (!res.ok) throw new Error('Failed to fetch streak question');
+      const data = await res.json();
+      if (data?.question?._id) {
+        navigate(`/problem/${data.question._id}`);
+      }
+    } catch (err) {
+      console.error('[Navbar] streak chip navigation error:', err);
+    } finally {
+      setStreakChipLoading(false);
+    }
+  }, [streakChipLoading, token, navigate]);
+
   return (
     <nav className="navbar">
       <div className="nav-container">
@@ -78,10 +99,18 @@ const Navbar = () => {
             <div className="profile-shell" ref={menuRef}>
               <GitHubConnect compact />
 
-              <div className="streak-chip" aria-label={`Current streak ${streak}`}>
-                <Flame size={14} />
-                <span>{streak}</span>
-              </div>
+              <button
+                type="button"
+                className={`streak-chip ${streakSolvedToday ? 'solved' : ''} ${streakChipLoading ? 'loading' : ''}`}
+                aria-label={`Current streak ${streak}. ${streakSolvedToday ? 'Solved today! Click to view.' : 'Click to solve today\'s challenge!'}`}
+                title={streakSolvedToday ? "✅ Solved today! Click to view the problem." : "🔥 Click to solve today's challenge!"}
+                onClick={handleStreakChipClick}
+                disabled={streakChipLoading}
+              >
+                <Flame size={14} color={streakSolvedToday ? "#ff6b6b" : "currentColor"} />
+                <span>{streakChipLoading ? '...' : streak}</span>
+                {streakSolvedToday && !streakChipLoading && <span className="streak-check">✓</span>}
+              </button>
 
               <button
                 type="button"

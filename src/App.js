@@ -6,8 +6,8 @@ import Login from './pages/Login';
 import Signup from './pages/Signup';  
 import ProblemList from './pages/ProblemList';
 import ProblemPage from './pages/ProblemPage';
-import ProfilePlaceholder from './pages/ProfilePlaceholder';
-import ActivityPlaceholder from './pages/ActivityPlaceholder';
+import Profile from './pages/Profile';
+import Activity from './pages/Activity';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import RequireAuth from './components/RequireAuth';
@@ -50,7 +50,7 @@ function App() {
             path="/profile"
             element={
               <RequireAuth>
-                <ProfilePlaceholder />
+                <Profile />
               </RequireAuth>
             }
           />
@@ -58,7 +58,7 @@ function App() {
             path="/activity"
             element={
               <RequireAuth>
-                <ActivityPlaceholder />
+                <Activity />
               </RequireAuth>
             }
           />

@@ -6,40 +6,53 @@ const AUTH_META_KEY = "logicloop_auth_meta";
 
 const getStoredSession = () => {
   const token = localStorage.getItem("token");
-  if (!token) return { token: null, profile: null, streak: 0 };
+  if (!token) return { token: null, profile: null, streak: 0, streakSolvedToday: false };
 
   try {
     const meta = JSON.parse(localStorage.getItem(AUTH_META_KEY) || "{}");
     return {
       token,
       profile: meta.profile || null,
-      streak: typeof meta.streak === "number" ? meta.streak : 3
+      streak: typeof meta.streak === "number" ? meta.streak : 0,
+      streakSolvedToday: Boolean(meta.streakSolvedToday)
     };
   } catch {
-    return { token, profile: null, streak: 3 };
+    return { token, profile: null, streak: 0, streakSolvedToday: false };
   }
 };
 
 export const AuthProvider = ({ children }) => {
   const [session, setSession] = useState(getStoredSession);
 
-  const setAuthSession = useCallback(({ token, profile, streak = 3 }) => {
+  const setAuthSession = useCallback(({ token, profile, streak = 0, streakSolvedToday = false }) => {
     localStorage.setItem("token", token);
     localStorage.setItem(
       AUTH_META_KEY,
       JSON.stringify({
         profile: profile || null,
-        streak
+        streak,
+        streakSolvedToday
       })
     );
-    setSession({ token, profile: profile || null, streak });
+    setSession({ token, profile: profile || null, streak, streakSolvedToday });
+  }, []);
+
+  const updateStreak = useCallback((streak, streakSolvedToday) => {
+    setSession(prev => {
+      const newState = { ...prev, streak, streakSolvedToday };
+      localStorage.setItem(AUTH_META_KEY, JSON.stringify({
+        profile: newState.profile,
+        streak: newState.streak,
+        streakSolvedToday: newState.streakSolvedToday
+      }));
+      return newState;
+    });
   }, []);
 
   const logout = useCallback(() => {
-    // Keep stable progress/history data per profile, but clear volatile in-progress solver drafts.
     setSession((prev) => {
       clearAllSolverDraftsForProfile(prev.profile);
-      return { token: null, profile: null, streak: 0 };
+      return { token: null, profile: null, streak: 0, streakSolvedToday: false };
     });
     localStorage.removeItem("token");
     localStorage.removeItem(AUTH_META_KEY);
@@ -52,10 +65,12 @@ export const AuthProvider = ({ children }) => {
       profile: session.profile,
       userScope: getUserScope(session.profile),
       streak: session.streak,
+      streakSolvedToday: session.streakSolvedToday,
       setAuthSession,
+      updateStreak,
       logout
     }),
-    [session, setAuthSession, logout]
+    [session, setAuthSession, updateStreak, logout]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
