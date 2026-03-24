@@ -1,0 +1,80 @@
+# =====================
+# Dependencies
+# =====================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =====================
+# Environment Variables (NEVER commit these)
+# =====================
+.env
+.env.*
+!.env.example
+
+# =====================
+# Build & Compiled Output
+# =====================
+dist/
+build/
+coverage/
+
+# =====================
+# Logs & Debug Output
+# =====================
+*.log
+run.log
+logs/
+closed-exec-output.txt
+closed-exec-output2.txt
+submit-ac-output.txt
+submit-raw.txt
+verify-output.txt
+generator-output.txt
+generator-output2.txt
+golden-test-output.txt
+java-cpp-output.txt
+
+# =====================
+# Test / Debug Artifacts
+# =====================
+*.json
+!package.json
+!package-lock.json
+!db_problem.json
+result.json
+debug_result.json
+diag.json
+twosum_diag.json
+
+# =====================
+# Generated / Scratch Files
+# =====================
+generated_code.py
+generated_twosum.cpp
+
+# =====================
+# OS Files
+# =====================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =====================
+# Editor / IDE
+# =====================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =====================
+# Docker volumes (local only)
+# =====================
+docker/volumes/
+
+# =====================
+# AI Coding Context
+# =====================
+.devctx/

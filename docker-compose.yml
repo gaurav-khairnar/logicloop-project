@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  judge-python:
+    build: ./docker/python
+    image: logicloop-judge-python:latest
+    network_mode: none  # No network access for security
+    
+  judge-java:
+    build: ./docker/java
+    image: logicloop-judge-java:latest
+    network_mode: none
+    
+  judge-cpp:
+    build: ./docker/cpp
+    image: logicloop-judge-cpp:latest
+    network_mode: none
